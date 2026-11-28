@@ -62,6 +62,11 @@ class CindyWindowLayoutView(context: Context, appContext: AppContext) : ExpoView
             // Separating folds/hinges become divisions. A flexible display opened
             // flat reports a non-separating crease: JS places panes on it only.
             folds = info.displayFeatures.filterIsInstance<FoldingFeature>()
+            // TEMP-VERIFY (verify branch only, never merge): raw WindowManager report.
+            Log.i("CindyFoldVerify", "features=" + info.displayFeatures.joinToString(prefix = "[", postfix = "]") { f ->
+              if (f is FoldingFeature) "fold(state=${f.state}, isSeparating=${f.isSeparating}, " +
+                "orientation=${f.orientation}, occlusion=${f.occlusionType}, bounds=${f.bounds})" else f.toString()
+            })
             publishGeometry()
           }
       }
@@ -103,6 +108,8 @@ class CindyWindowLayoutView(context: Context, appContext: AppContext) : ExpoView
     )
     if (geometry == lastGeometry) return
     lastGeometry = geometry
+    // TEMP-VERIFY (verify branch only, never merge): what JS receives, in dp.
+    Log.i("CindyFoldVerify", "published=$geometry")
     onGeometryChange(geometry)
   }
 }
