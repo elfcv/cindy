@@ -1,0 +1,34 @@
+Android foldable mock verification, 2026-11-29
+Verification commit: 1f4729a09b2cd7fa7314e9767fce927f5d1bbf9b
+Pixel Fold AVD, Android 14 (API 34, Google APIs, arm64-v8a r14)
+Android Emulator 37.3.10.0. Posture set using adb shell cmd device_state state 0 / 1 / 2.
+Density: 420 dpi (2.625 px/dp). Outer display 1080x2092. Inner display 2208x1840.
+
+A — closed
+I/CindyFoldVerify( 3027): features=[]
+I/CindyFoldVerify( 3027): published={width=411.42856, height=796.9524, regions=[], reservedRegionsSupported=true}
+Single pane. No Column width accessibility node. Light photo shows the task list while the layout settles; dark photo shows the mock task in its single-pane view.
+
+B — half-opened
+I/CindyFoldVerify( 3027): features=[fold(state=HALF_OPENED, isSeparating=true, orientation=VERTICAL, occlusion=NONE, bounds=Rect(1104, 0 - 1104, 1840))]
+I/CindyFoldVerify( 3027): published={width=841.1429, height=700.9524, regions=[{kind=division, x=420.57144, y=0.0, width=0.0, height=700.9524}], reservedRegionsSupported=true}
+Two panes at x=1104 px. No Column width node. Swipe at the fold did not move the boundary.
+The composer Context sheet content spans x=1157..2156 px, entirely to the right of the fold.
+
+C — flat
+I/CindyFoldVerify( 3027): features=[fold(state=FLAT, isSeparating=false, orientation=VERTICAL, occlusion=NONE, bounds=Rect(1104, 0 - 1104, 1840))]
+I/CindyFoldVerify( 3027): published={width=841.1429, height=700.9524, regions=[{kind=crease, x=420.57144, y=0.0, width=0.0, height=700.9524}], reservedRegionsSupported=true}
+Initial list row ends at x=1103 px. The detail back button starts at x=1104 px, with no visible pane gap.
+Before swipe: session.paneDivider, Column width, 420.5714416503906, bounds [1041,74][1167,1682].
+adb shell input swipe 1104 900 945 900 800
+After swipe: session.paneDivider, Column width, 420.5714416503906, bounds [1041,74][1167,1682].
+The boundary did not move in this attempt. Reverse swipe did not change the measurement either. Drag extremes and other gesture injection were not verified.
+The composer Context sheet content spans x=369..1839 px and crosses the fold. The mock task and mock companion variants show different optional rows in that sheet.
+The composer is visible with the keyboard closed. In the screenshot with Gboard open, the companion composer is visually hidden at the keyboard edge, although its accessibility node reports [1179,625][2134,698]. This was not repeated after the emulator was stopped.
+The New session floating button is fully visible with the keyboard closed. Its behavior while the boundary is actually dragged across the fold was not verified.
+The C-dark-reduced image is the dark capture retained in a previously reviewed contact sheet. The later C-dark original still showed light content, so it is excluded.
+
+Posture changes
+The same app PID 3027 was observed across closed, half-opened and flat states. The mock task was visible again on the inner screen. Android event samples show pause and resume for MainActivity instance 111057784 (0x69e9b78). The resumed ActivityRecord at the end is 69e9b78, Android task t7. No create or destroy event appeared in the retained transition sample. A separate isolated lifecycle run was not made before shutdown.
+
+The Pixel Fold and Metro were shut down after host free space fell quickly. The 7.6-inch AVD was retained without running it in this round.
