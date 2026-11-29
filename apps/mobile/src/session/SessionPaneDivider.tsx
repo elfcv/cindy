@@ -73,11 +73,15 @@ export function useSessionPaneDivider({ enabled, width, left, getLeft, top, bott
       latest.current.elastic?.onSettle();
       setDragging(false);
     };
+    // TEMP-VERIFY (verify branch only, never merge): trace the divider drag.
+    const trace = (step: string, value?: number) => console.log(`[CindyFoldVerify] divider ${step}`
+      + `${value === undefined ? '' : ` ${value}`} width=${latest.current.width} bounds=${JSON.stringify(latest.current.bounds)}`);
     return {
-      start() { initial = latest.current.width; running = true; setDragging(true); },
+      start() { initial = latest.current.width; running = true; setDragging(true); trace('start'); },
       move(dx: number) { if (running) resize(initial + dx); },
-      end(dx: number) { if (!running) return; resize(initial + dx); running = false; finish(); },
-      cancel() { if (!running) return; resize(initial); running = false; finish(); },
+      end(dx: number) { trace('end dx', dx); if (!running) return; resize(initial + dx); running = false; finish(); },
+      cancel() { trace('cancel'); if (!running) return; resize(initial); running = false; finish(); },
+      trace,
     };
   }, []);
   const gesture = useMemo(() => Gesture.Pan().enabled(active)
@@ -85,6 +89,8 @@ export function useSessionPaneDivider({ enabled, width, left, getLeft, top, bott
     // thread at touch-down; width updates still commit through JS below.
     .hitSlop(getLeft ? { top: -band.top, bottom: -band.bottom }
       : { left: -Math.max(0, band.left - PANE_DIVIDER_BAND / 2), width: PANE_DIVIDER_BAND, top: -band.top, bottom: -band.bottom })
+    // TEMP-VERIFY: fires only when the touch lands inside the hit band.
+    .onBegin(event => { 'worklet'; runOnJS(drag.trace)('begin x', event.x); })
     .onTouchesDown((event, manager) => {
       'worklet';
       const touch = event.allTouches[0];

@@ -3251,6 +3251,14 @@ function SessionScreenContent({ beforeSessionSwitchRef, newSessionActionRef }: S
   const horizontalSystemHeader = Platform.OS === 'ios' && adaptiveWindow.barEdge === 'none'
     && !paneLayout.persistent && !shareSelectionActive;
   const composerRegion = keyboardControlRegion(adaptiveWindow, keyboardState.height);
+  // TEMP-VERIFY (verify branch only, never merge): which composer branch runs with the keyboard.
+  useEffect(() => {
+    console.log(`[CindyFoldVerify] keyboard visible=${keyboardState.visible} height=${keyboardState.height}`
+      + ` window=${Math.round(windowDimensions.width)}x${Math.round(windowDimensions.height)}`
+      + ` geometry=${Math.round(adaptiveWindow.width)}x${Math.round(adaptiveWindow.height)}`
+      + ` regions=${JSON.stringify(adaptiveWindow.regions.map(r => r.kind))} reserved=${hasReservedRegions(adaptiveWindow)}`
+      + ` composerRegion=${JSON.stringify(composerRegion)} persistent=${paneLayout.persistent} detailX=${paneLayout.detail.x}`);
+  }, [keyboardState.visible, keyboardState.height, windowDimensions.width, windowDimensions.height, adaptiveWindow, composerRegion, paneLayout.persistent, paneLayout.detail.x]);
   const detailViewport = useMemo(() => ({ x: paneLayout.detail.x, y: paneLayout.detail.y, width: paneLayout.detail.width, height: windowDimensions.height }),
     [paneLayout.detail.x, paneLayout.detail.y, paneLayout.detail.width, windowDimensions.height]);
   const nativeShellLayout = useMemo(() => buildSessionNativeShellLayout({
