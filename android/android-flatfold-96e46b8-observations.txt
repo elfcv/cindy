@@ -1,0 +1,74 @@
+Pixel Fold retest with mock data
+JS bundle: 96e46b8b55382352e58d0c4b0ea2acee2cd259c8 (label detached@96e46b8b5)
+Reused the APK from 1f4729a09b2cd7fa7314e9767fce927f5d1bbf9b; no native rebuild.
+Android 14 API 34 Google APIs arm64, 420 dpi (2.625 px/dp), Pixel Fold AVD.
+
+C: divider on the visual-running mock task
+Both exact touchscreen swipe attempts (1104 900 -> 945 900 in 1000 ms) left the width unchanged. No divider begin was logged in Metro or logcat for these attempts.
+The stepwise DOWN/MOVE/UP at the same coordinates worked once and ended with dx=-51.364582. A later test starting exactly at x=1104 did not emit begin.
+Starting 24 px to the left of the seam within the hit band and moving farther left reached exactly 360 dp / x=945 px.
+Dragging right from inside the left side of the hit band restored the width. Dragging farther right logged a recognized gesture and kept the rounded maximum at 421 dp (one pixel from the original seam).
+Each geometry is from the Android accessibility node after the gesture. The width printed during an end event precedes application of that final delta.
+
+Before: Column width, 420.5714416503906; bounds [1041,74][1167,1682]
+Exact swipe: Column width, 420.5714416503906; bounds [1041,74][1167,1682]
+Stepwise, original path: Column width, 369; bounds [906,74][1032,1682]
+Stepwise, left of seam: Column width, 360; bounds [882,74][1008,1682]
+Returned right: Column width, 421; bounds [1042,74][1168,1682]
+Past right bound: Column width, 421; bounds [1042,74][1168,1682]
+
+Divider traces collected from Metro:
+[CindyFoldVerify] divider begin x 420.5714416503906 width=420.5714416503906 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider start width=420.5714416503906 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider end dx -51.36458206176758 width=420.5714416503906 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider begin x 360 width=369 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider start width=369 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider end dx 59.0476188659668 width=396 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider begin x 411.4285583496094 width=420.5714416503906 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider start width=420.5714416503906 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider end dx 12.571428298950195 width=421 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider begin x 411.4285583496094 width=421 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider start width=421 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider end dx 51.0476188659668 width=421 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider begin x 411.4285583496094 width=421 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider start width=421 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider end dx -57.14285659790039 width=410 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider begin x 355.047607421875 width=364 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider start width=364 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider end dx 68.95237731933594 width=375 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider begin x 411.4285583496094 width=421 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider start width=421 bounds={"min":300,"max":420.5714416503906}
+[CindyFoldVerify] divider end dx -60.9523811340332 width=421 bounds={"min":300,"max":420.5714416503906}
+
+Gboard: input bounds in pixels, window and region in dp
+The companion cases use the same mock Cindy, Mac Studio identity reached from the Cindy home row.
+Android reports a full app window before and after IME: 2208x1840 px / 841x701 dp on inner display, 1080x2092 px / 411x797 dp on the outer display. IME insets are reported separately.
+
+1. C flat, companion: input visible above Gboard on both attempts, including fresh app launch.
+Input bounds [1180,1466][2134,1539] -> [1180,625][2134,698].
+InsetsSource id=3 type=ime frame=[0,999][2208,1840] visibleFrame=[0,999][2208,1840] visible=true flags= insetsRoundedCornerFrame=false
+I/ReactNativeJS( 2317): [CindyFoldVerify] keyboard visible=true height=260.19049072265625 window=841x701 geometry=841x701 regions=["crease"] reserved=false composerRegion={"x":0,"y":28.190475463867188,"width":841.1428833007812,"height":412.57142639160156} persistent=true detailX=421
+
+2. C flat, regular task: input visible above Gboard.
+Input bounds [1322,1569][2030,1643] -> [1180,626][2134,699].
+InsetsSource id=3 type=ime frame=[0,999][2208,1840] visibleFrame=[0,999][2208,1840] visible=true flags= insetsRoundedCornerFrame=false
+I/ReactNativeJS( 2317): [CindyFoldVerify] keyboard visible=true height=260.19049072265625 window=841x701 geometry=841x701 regions=["crease"] reserved=false composerRegion={"x":0,"y":28.190475463867188,"width":841.1428833007812,"height":412.57142639160156} persistent=true detailX=421
+
+3. A closed, companion: input visible above Gboard on the outer display.
+Input bounds [217,1915][902,1989] -> [75,941][1006,1014].
+InsetsSource id=3 type=ime frame=[0,1220][1080,2092] visibleFrame=[0,1220][1080,2092] visible=true flags= insetsRoundedCornerFrame=false
+I/ReactNativeJS( 2317): [CindyFoldVerify] keyboard visible=true height=308.19049072265625 window=411x797 geometry=411x797 regions=[] reserved=false composerRegion={"x":0,"y":41.904762268066406,"width":411.4285583496094,"height":446.85713958740234} persistent=false detailX=0
+
+4. B half-open, companion: input is not visible. Its accessibility bounds jump into the top header area.
+Input bounds [1321,1568][2030,1642] -> [1179,100][2134,173].
+InsetsSource id=3 type=ime frame=[0,999][2208,1840] visibleFrame=[0,999][2208,1840] visible=true flags= insetsRoundedCornerFrame=false
+I/ReactNativeJS( 2317): [CindyFoldVerify] keyboard visible=true height=260.19049072265625 window=841x701 geometry=841x701 regions=["division"] reserved=true composerRegion={"x":420.5714416503906,"y":28.190475463867188,"width":420.5714416503906,"height":412.57142639160156} persistent=true detailX=420.5714416503906
+
+Supplement: opening visual-teammate-process directly as a task titled Cindy, without the companion identity header, also produced a hidden composer in C. This is a separate route from case 1.
+Input bounds [1322,1568][2030,1642] -> [1180,1466][2134,1539].
+InsetsSource id=3 type=ime frame=[0,999][2208,1840] visibleFrame=[0,999][2208,1840] visible=true flags= insetsRoundedCornerFrame=false
+I/ReactNativeJS( 2317): [CindyFoldVerify] keyboard visible=true height=260.19049072265625 window=841x701 geometry=841x701 regions=["crease"] reserved=false composerRegion={"x":0,"y":28.190475463867188,"width":841.1428833007812,"height":412.57142639160156} persistent=true detailX=421
+
+C in dark mode: unscaled Android screenshot, 2208x1840, reviewed in the visual-running task.
+Emulator launched with -no-snapshot-load -no-snapshot-save. Emulator and Metro were shut down.
+34.714 GiB before startup, 34.550 GiB minimum, 34.551 GiB after shutdown.
