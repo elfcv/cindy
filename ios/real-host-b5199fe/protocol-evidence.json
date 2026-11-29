@@ -1,0 +1,147 @@
+{
+  "hostCommit": "c881dac0f8b080cc161f568e37d217ed43fef4a8",
+  "iosCommit": "b5199fe986b1b50c7bc615b79770d86cf47a3cf1",
+  "mock": false,
+  "6n-6o-phone-before-restart": {
+    "evidence": [
+      {
+        "attribution": "unattributed",
+        "directoryVersion": "1.0.0",
+        "ghostId": "demo-local-runner",
+        "hasOperationId": false,
+        "installState": "installed",
+        "installedVersions": [
+          "1.0.0"
+        ],
+        "operationIdMatches": false,
+        "originalReceiptPhase": "NOT_FOUND"
+      },
+      {
+        "attribution": "self",
+        "directoryVersion": "1.0.1",
+        "ghostId": "demo-hello-note",
+        "hasOperationId": true,
+        "installState": "update-available",
+        "installedVersions": [
+          "1.0.0"
+        ],
+        "operationIdMatches": true,
+        "originalReceiptPhase": "succeeded"
+      }
+    ],
+    "snapshot": "installed"
+  },
+  "6n-6o-phone-after-restart": {
+    "evidence": [
+      {
+        "attribution": "unattributed",
+        "directoryVersion": "1.0.0",
+        "ghostId": "demo-local-runner",
+        "hasOperationId": false,
+        "installState": "installed",
+        "installedVersions": [
+          "1.0.0"
+        ],
+        "operationIdMatches": false,
+        "originalReceiptPhase": "NOT_FOUND"
+      },
+      {
+        "attribution": "self",
+        "directoryVersion": "1.0.1",
+        "ghostId": "demo-hello-note",
+        "hasOperationId": true,
+        "installState": "update-available",
+        "installedVersions": [
+          "1.0.0"
+        ],
+        "operationIdMatches": true,
+        "originalReceiptPhase": "NOT_FOUND"
+      }
+    ],
+    "snapshot": "installed"
+  },
+  "6n-local-replacement": {
+    "completed": true,
+    "version": "1.0.0",
+    "changedApprovalRevision": true,
+    "instanceCount": 1
+  },
+  "6o-before-restart-desktop": {
+    "refresh": "ok",
+    "installed": [
+      "1.0.0"
+    ],
+    "catalog": "1.0.1",
+    "state": "update-available"
+  },
+  "step7-retained-record": {
+    "acknowledged": true,
+    "readback": "verified",
+    "result": "succeeded",
+    "retained": true
+  },
+  "section-7-3-log-scan-counts": {
+    "mobile_js": {
+      "lineCount": 1619,
+      "repo_identity": 0,
+      "auth_material": 0
+    },
+    "mobile_system_last_45m": {
+      "lineCount": 35636,
+      "repo_identity": 0,
+      "auth_material": 0
+    },
+    "isolated_host_test_window": {
+      "lineCount": 1917,
+      "repo_identity": 0,
+      "auth_material": 0
+    }
+  },
+  "step7-isolated-host-absent-from-fresh-roster": true,
+  "operation-events": {
+    "runner-background": [
+      {
+        "utc": "2026-11-29T07:24:09.849Z",
+        "action": "begin"
+      },
+      {
+        "utc": "2026-11-29T07:24:10.908Z",
+        "action": "operation"
+      },
+      {
+        "utc": "2026-11-29T07:24:36.139Z",
+        "action": "answer"
+      },
+      {
+        "utc": "2026-11-29T07:24:37.332Z",
+        "action": "operation"
+      }
+    ],
+    "runner-host-pause": [
+      {
+        "utc": "2026-11-29T07:29:21.700Z",
+        "action": "begin"
+      },
+      {
+        "utc": "2026-11-29T07:29:22.783Z",
+        "action": "operation"
+      },
+      {
+        "utc": "2026-11-29T07:30:09.431Z",
+        "action": "answer"
+      },
+      {
+        "utc": "2026-11-29T07:30:33.505Z",
+        "action": "operation"
+      },
+      {
+        "utc": "2026-11-29T07:30:33.526Z",
+        "action": "operation"
+      },
+      {
+        "utc": "2026-11-29T07:30:38.452Z",
+        "action": "operation"
+      }
+    ]
+  }
+}
